@@ -72,17 +72,25 @@ namespace Second_IP_ISRPO
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            Application.Exit();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-
+            if (checkBox1.Checked)
+            {
+                includeSpecial = true;
+                checkBox2.Checked = false;
+            }
         }
 
         private void checkBox2_CheckedChanged(object sender, EventArgs e)
         {
-
+            if (checkBox2.Checked)
+            {
+                includeSpecial = false;
+                checkBox1.Checked = false; 
+            }
         }
     }
 }
