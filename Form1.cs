@@ -1,11 +1,12 @@
 ﻿using System;
+using System.Text;
 using System.Windows.Forms;
 
 namespace Second_IP_ISRPO
 {
     public partial class Form1 : Form
     {
-        private bool includeSpeial = false;
+        private bool includeSpecial = false;
 
         public Form1()
         {
@@ -36,9 +37,37 @@ namespace Second_IP_ISRPO
 
         }
 
+        private string GeneratePassword(int length, bool includeSpecial)
+        {
+            string letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            string digits = "0123456789";
+            string specials = "!@#$%^&*()-_=+[]{};:,.<>/?";
+
+            string allChars = letters + digits;
+            if(includeSpecial) allChars += specials;
+
+            StringBuilder sb = new StringBuilder();
+            Random rnd = new Random();
+
+            for (int i = 0; i < length; i++)
+            {
+                int index = rnd.Next(allChars.Length);
+                sb.Append(allChars[index]);
+            }
+
+            return sb.ToString();
+        }
+
         private void button2_Click(object sender, EventArgs e)
         {
+            if(comboBox1.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите длину пароля!");
+                return;
+            }
 
+            int length = Convert.ToInt32(comboBox1.SelectedItem);
+            textBox1.Text = GeneratePassword(length, includeSpecial);
         }
 
         private void button1_Click(object sender, EventArgs e)
